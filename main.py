@@ -1,40 +1,60 @@
-def soma(a, b):
-    return a + b
+class Agendamento:
+    def __init__(self, paciente, medico, data, hora):
+        self.paciente = paciente
+        self.medico = medico
+        self.data = data
+        self.hora = hora
 
-def subtracao(a, b):
-    return a - b
+    def __str__(self):
+        return f"Paciente: {self.paciente} | Médico: {self.medico} | Data: {self.data} | Hora: {self.hora}"
 
-def multiplicacao(a, b):
-    return a * b
 
-def divisao(a, b):
-    if b == 0:
-        return "Erro: divisão por zero!"
-    return a / b
+class SistemaAgendamento:
+    def __init__(self):
+        self.agendamentos = []
+
+    def adicionar_agendamento(self, paciente, medico, data, hora):
+        novo = Agendamento(paciente, medico, data, hora)
+        self.agendamentos.append(novo)
+        print("\n✅ Agendamento criado com sucesso!")
+
+    def listar_agendamentos(self):
+        if not self.agendamentos:
+            print("\nNenhum agendamento encontrado.")
+        else:
+            print("\n=== Lista de Agendamentos ===")
+            for ag in self.agendamentos:
+                print(ag)
+
+
+def menu():
+    print("\n=== Sistema de Agendamento Médico ===")
+    print("1 - Criar agendamento")
+    print("2 - Listar agendamentos")
+    print("0 - Sair")
+
 
 def main():
-    print("=== Calculadora Simples ===")
-    print("Escolha a operação:")
-    print("1 - Soma")
-    print("2 - Subtração")
-    print("3 - Multiplicação")
-    print("4 - Divisão")
+    sistema = SistemaAgendamento()
 
-    opcao = input("Digite o número da operação: ")
+    while True:
+        menu()
+        opcao = input("Escolha uma opção: ")
 
-    a = float(input("Digite o primeiro número: "))
-    b = float(input("Digite o segundo número: "))
+        if opcao == "0":
+            print("Encerrando sistema... Até logo!")
+            break
+        elif opcao == "1":
+            paciente = input("Nome do paciente: ")
+            medico = input("Nome do médico: ")
+            data = input("Data (dd/mm/aaaa): ")
+            hora = input("Hora (hh:mm): ")
+            sistema.adicionar_agendamento(paciente, medico, data, hora)
+        elif opcao == "2":
+            sistema.listar_agendamentos()
+        else:
+            print("Opção inválida, tente novamente.")
 
-    if opcao == "1":
-        print("Resultado:", soma(a, b))
-    elif opcao == "2":
-        print("Resultado:", subtracao(a, b))
-    elif opcao == "3":
-        print("Resultado:", multiplicacao(a, b))
-    elif opcao == "4":
-        print("Resultado:", divisao(a, b))
-    else:
-        print("Opção inválida!")
 
 if __name__ == "__main__":
     main()
